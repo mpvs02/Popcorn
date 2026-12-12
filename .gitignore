@@ -1,2 +1,5 @@
 node_modules
 dist
+.claude
+.claude
+.DS_Store
