@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+/* Cores da app. Cada uma vira uma classe: bg-fundo, text-amarelo, bg-cartao… */
+@theme {
+  --color-fundo: #1a1423;
+  --color-cartao: #2d2438;
+  --color-botao: #3a3047;
+  --color-texto: #f4f0f8;
+  --color-suave: #b9adc7;
+  --color-amarelo: #ffb703;
+  --color-verde: #2a9d8f;
+  --color-vermelho: #e63946;
+}
+
+body {
+  margin: 0;
+  background: #1a1423;
+  color: #f4f0f8;
+  font-family: system-ui, sans-serif;
+}
+
+/* Foco do teclado sempre visível */
+:focus-visible {
+  outline: 3px solid #ffb703;
+  outline-offset: 2px;
+}
