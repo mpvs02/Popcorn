@@ -4,7 +4,7 @@ function Cartao({ serie, naLista, onLista, onPartilhar, onLembrar }) {
     <article className="flex flex-col overflow-hidden rounded-xl bg-cartao">
       <img
         src={serie.imagem}
-        alt={serie.imagem ? 'Póster de ' + serie.nome : ''}
+        alt={serie.imagem ? 'Poster for ' + serie.nome : ''}
         loading="lazy"
         className="aspect-[2/3] w-full bg-botao object-cover"
       />
@@ -18,19 +18,19 @@ function Cartao({ serie, naLista, onLista, onPartilhar, onLembrar }) {
             onClick={function () { onLista(serie); }}
             className="flex-1 cursor-pointer rounded-[10px] bg-amarelo px-2.5 py-2 text-[0.8rem] font-semibold text-fundo"
           >
-            {naLista ? '✓ Na lista' : '+ Lista'}
+            {naLista ? '✓ On list' : '+ List'}
           </button>
           <button
             onClick={function () { onPartilhar(serie); }}
             className="flex-1 cursor-pointer rounded-[10px] bg-botao px-2.5 py-2 text-[0.8rem] font-medium text-texto"
           >
-            Partilhar
+            Share
           </button>
           <button
             onClick={function () { onLembrar(serie); }}
             className="flex-1 cursor-pointer rounded-[10px] bg-botao px-2.5 py-2 text-[0.8rem] font-medium text-texto"
           >
-            Lembrar
+            Remind me
           </button>
         </div>
       </div>

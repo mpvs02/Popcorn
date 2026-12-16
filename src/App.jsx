@@ -57,7 +57,7 @@ function App() {
   // Pesquisa na API do TVmaze
   function pesquisar(e) {
     e.preventDefault();
-    setMensagem('A pesquisar…');
+    setMensagem('Searching…');
     setResultados([]);
 
     fetch('https://api.tvmaze.com/search/shows?q=' + encodeURIComponent(texto))
@@ -78,10 +78,10 @@ function App() {
           });
         }
         setResultados(series);
-        setMensagem(series.length === 0 ? 'Nenhuma série encontrada.' : '');
+        setMensagem(series.length === 0 ? 'No series found.' : '');
       })
       .catch(function () {
-        setMensagem('A pesquisa precisa de internet. A tua lista "Quero ver" continua disponível.');
+        setMensagem('Search needs an internet connection. Your Watchlist is still available.');
       });
   }
 
@@ -107,10 +107,10 @@ function App() {
   // Abre o menu de partilha do telemóvel
   function partilhar(serie) {
     if (navigator.share) {
-      navigator.share({ title: serie.nome, text: 'Vê esta série: ' + serie.nome, url: serie.link });
+      navigator.share({ title: serie.nome, text: 'Check out this series: ' + serie.nome, url: serie.link });
     } else {
       navigator.clipboard.writeText(serie.link);
-      alert('Este browser não tem menu de partilha. Link copiado!');
+      alert('This browser has no share menu. Link copied!');
     }
   }
 
@@ -118,12 +118,12 @@ function App() {
   function lembrar(serie) {
     Notification.requestPermission().then(function (permissao) {
       if (permissao !== 'granted') {
-        alert('Sem permissão para notificações.');
+        alert('No permission to show notifications.');
         return;
       }
-      alert('Lembrete marcado: vais receber uma notificação daqui a 10 segundos.');
+      alert('Reminder set: you will get a notification in 10 seconds.');
       setTimeout(function () {
-        new Notification('🍿 Pipocas', { body: 'Não te esqueças de ver "' + serie.nome + '"!' });
+        new Notification('🍿 Popcorn', { body: 'Don\'t forget to watch "' + serie.nome + '"!' });
       }, 10000);
     });
   }
@@ -131,7 +131,7 @@ function App() {
   return (
     <div className="flex min-h-screen flex-col">
       <header className="flex items-center justify-between p-4">
-        <h1 className="m-0 text-2xl font-bold">🍿 Pipocas</h1>
+        <h1 className="m-0 text-2xl font-bold">🍿 Popcorn</h1>
         <span className={'rounded-full px-2.5 py-1 text-xs ' + (online ? 'bg-verde' : 'bg-vermelho')}>
           {online ? 'online' : 'offline'}
         </span>
@@ -143,7 +143,7 @@ function App() {
           onClick={instalar}
           className="mx-4 mb-3 cursor-pointer rounded-[10px] bg-amarelo px-3.5 py-3 font-semibold text-fundo"
         >
-          Instalar app
+          Install app
         </button>
       )}
 
@@ -154,14 +154,14 @@ function App() {
           className={'flex-1 cursor-pointer rounded-[10px] px-3.5 py-3 font-semibold ' +
             (vista === 'pesquisa' ? 'bg-amarelo text-fundo' : 'bg-cartao text-texto')}
         >
-          Pesquisar
+          Search
         </button>
         <button
           onClick={function () { setVista('lista'); }}
           className={'flex-1 cursor-pointer rounded-[10px] px-3.5 py-3 font-semibold ' +
             (vista === 'lista' ? 'bg-amarelo text-fundo' : 'bg-cartao text-texto')}
         >
-          Quero ver ({lista.length})
+          Watchlist ({lista.length})
         </button>
       </nav>
 
@@ -173,14 +173,14 @@ function App() {
                 type="search"
                 value={texto}
                 onChange={function (e) { setTexto(e.target.value); }}
-                placeholder="Ex.: The Office, Dark, Friends…"
-                aria-label="Nome da série"
+                placeholder="E.g. The Office, Dark, Friends…"
+                aria-label="Series name"
                 autoComplete="off"
                 required
                 className="min-w-0 flex-1 rounded-[10px] bg-white p-3 text-base text-black"
               />
               <button className="cursor-pointer rounded-[10px] bg-amarelo px-3.5 py-3 font-semibold text-fundo">
-                Pesquisar
+                Search
               </button>
             </form>
 
@@ -205,9 +205,9 @@ function App() {
 
         {vista === 'lista' && (
           <section>
-            <p className="my-3.5 text-sm text-suave">A tua lista fica guardada no telemóvel e abre mesmo sem internet.</p>
+            <p className="my-3.5 text-sm text-suave">Your list is saved on your phone and opens even without internet.</p>
 
-            {lista.length === 0 && <p className="my-3.5 text-sm text-suave">Ainda não guardaste nenhuma série.</p>}
+            {lista.length === 0 && <p className="my-3.5 text-sm text-suave">You haven't saved any series yet.</p>}
 
             <div className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-3.5">
               {lista.map(function (serie) {
@@ -228,7 +228,7 @@ function App() {
       </main>
 
       <footer className="p-4 text-center text-xs text-suave">
-        Dados: <a href="https://www.tvmaze.com" target="_blank" rel="noopener" className="text-amarelo underline">TVmaze</a> (CC BY-SA)
+        Data: <a href="https://www.tvmaze.com" target="_blank" rel="noopener" className="text-amarelo underline">TVmaze</a> (CC BY-SA)
       </footer>
     </div>
   );

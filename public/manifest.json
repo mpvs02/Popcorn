@@ -1,13 +1,13 @@
 {
-  "name": "Pipocas — a minha lista de séries",
-  "short_name": "Pipocas",
-  "description": "Pesquisa séries e guarda a tua lista para ver mesmo sem internet.",
+  "name": "Popcorn — my series list",
+  "short_name": "Popcorn",
+  "description": "Search for series and save your list to watch, even offline.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#1a1423",
   "theme_color": "#1a1423",
-  "lang": "pt-PT",
+  "lang": "en",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }

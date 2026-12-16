@@ -1,9 +1,9 @@
-// SERVICE WORKER — corre "por trás" da app, entre a app e a internet.
-// Muda este número sempre que alterares os ficheiros, para forçar a atualização.
-const VERSAO = 'pipocas-v3';
+// SERVICE WORKER — runs "behind" the app, between the app and the internet.
+// Change this number whenever you change the files, to force an update.
+const VERSION = 'popcorn-v4';
 
-// Ficheiros guardados logo na instalação
-const FICHEIROS_APP = [
+// Files saved straight away when the service worker is installed
+const APP_FILES = [
   './',
   './index.html',
   './manifest.json',
@@ -11,67 +11,67 @@ const FICHEIROS_APP = [
   './icons/icon-512.png'
 ];
 
-// 1) Instalação: guarda os ficheiros na cache
-self.addEventListener('install', function (evento) {
-  evento.waitUntil(
-    caches.open(VERSAO).then(function (cache) {
-      return cache.addAll(FICHEIROS_APP);
+// 1) Install: save the files in the cache
+self.addEventListener('install', function (event) {
+  event.waitUntil(
+    caches.open(VERSION).then(function (cache) {
+      return cache.addAll(APP_FILES);
     })
   );
   self.skipWaiting();
 });
 
-// 2) Ativação: apaga as caches de versões antigas
-self.addEventListener('activate', function (evento) {
-  evento.waitUntil(
-    caches.keys().then(function (nomes) {
-      const apagar = [];
-      for (let i = 0; i < nomes.length; i++) {
-        if (nomes[i] !== VERSAO) {
-          apagar.push(caches.delete(nomes[i]));
+// 2) Activate: delete the caches of old versions
+self.addEventListener('activate', function (event) {
+  event.waitUntil(
+    caches.keys().then(function (names) {
+      const toDelete = [];
+      for (let i = 0; i < names.length; i++) {
+        if (names[i] !== VERSION) {
+          toDelete.push(caches.delete(names[i]));
         }
       }
-      return Promise.all(apagar);
+      return Promise.all(toDelete);
     })
   );
   self.clients.claim();
 });
 
-// 3) Cada pedido da app passa por aqui
-self.addEventListener('fetch', function (evento) {
-  // As pesquisas na API vão sempre à internet (não funcionam offline)
-  if (evento.request.url.includes('api.tvmaze.com')) return;
+// 3) Every request from the app goes through here
+self.addEventListener('fetch', function (event) {
+  // Searches in the API always go to the internet (they don't work offline)
+  if (event.request.url.includes('api.tvmaze.com')) return;
 
-  // A página em si: tenta a internet primeiro (para veres logo as novidades),
-  // e só usa a cópia guardada se estiver offline
-  if (evento.request.mode === 'navigate') {
-    evento.respondWith(
-      fetch(evento.request).catch(function () {
+  // The page itself: try the internet first (so you see the latest version straight away),
+  // and only use the saved copy when offline
+  if (event.request.mode === 'navigate') {
+    event.respondWith(
+      fetch(event.request).catch(function () {
         return caches.match('./index.html');
       })
     );
     return;
   }
 
-  // O resto: usa a cópia guardada; se não houver, vai à internet e guarda uma cópia.
-  // (Assim o JS e o CSS que o Vite gera e os pósteres também ficam guardados.)
-  evento.respondWith(
-    caches.match(evento.request).then(function (guardada) {
-      if (guardada) return guardada;
+  // Everything else: use the saved copy; if there isn't one, go to the internet and save a copy.
+  // (This way the JS and CSS that Vite generates and the posters are saved too.)
+  event.respondWith(
+    caches.match(event.request).then(function (cached) {
+      if (cached) return cached;
 
-      return fetch(evento.request).then(function (resposta) {
-        const copia = resposta.clone();
-        caches.open(VERSAO).then(function (cache) {
-          cache.put(evento.request, copia);
+      return fetch(event.request).then(function (response) {
+        const copy = response.clone();
+        caches.open(VERSION).then(function (cache) {
+          cache.put(event.request, copy);
         });
-        return resposta;
+        return response;
       });
     })
   );
 });
 
-// Quando se toca numa notificação, abre a app
-self.addEventListener('notificationclick', function (evento) {
-  evento.notification.close();
-  evento.waitUntil(self.clients.openWindow('./'));
+// When a notification is tapped, open the app
+self.addEventListener('notificationclick', function (event) {
+  event.notification.close();
+  event.waitUntil(self.clients.openWindow('./'));
 });
